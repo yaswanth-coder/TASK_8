@@ -2,15 +2,36 @@
 <html>
 <head>
     <title>Payment Simulation</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th {
+            background-color: #333;
+            color: white;
+        }
+        td, th {
+            padding: 10px;
+            text-align: center;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
 </head>
+
 <body>
+
     <h1>Online Payment Simulation</h1>
 
     {% if message %}
         <p>{{ message }}</p>
     {% endif %}
 
-    <form method="post">
+    <!-- 💳 Payment Form -->
+    <form method="POST">
         <label>User ID:</label>
         <input type="number" name="user_id" required><br><br>
 
@@ -22,5 +43,33 @@
 
         <button type="submit">Pay</button>
     </form>
+
+    <hr>
+
+    <!-- 📊 Transaction History -->
+    <h2>Transaction History</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Merchant</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Time</th>
+        </tr>
+
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.user_id }}</td>
+            <td>{{ t.merchant_id }}</td>
+            <td>{{ t.amount }}</td>
+            <td>{{ t.status }}</td>
+            <td>{{ t.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
 </body>
 </html>
